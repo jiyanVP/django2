@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Create Home</title>
+<style>
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#e0e7ff,#f8fafc);
+    font-family:"Segoe UI";
+}
+.card{
+    background:white;
+    padding:40px;
+    width:420px;
+    border-radius:20px;
+    box-shadow:0 25px 60px rgba(0,0,0,.2);
+}
+h2{text-align:center;margin-bottom:25px}
+input,button{
+    width:100%;
+    padding:14px;
+    margin-bottom:14px;
+    border-radius:12px;
+    border:1px solid #ddd;
+}
+button{
+    background:#4f46e5;
+    color:white;
+    font-size:16px;
+    font-weight:700;
+    border:none;
+}
+button:hover{opacity:.9}
+a{text-align:center;display:block;margin-top:10px}
+</style>
+</head>
+<body>
+
+<div class="card">
+<h2>🏠 Yangi uy qo‘shish</h2>
+
+<form method="post">
+{% csrf_token %}
+<input name="city" placeholder="City" required>
+<input name="address" placeholder="Address" required>
+<input type="number" name="rooms" placeholder="Rooms" required>
+<input type="number" name="price" placeholder="Price" required>
+<input type="number" name="phone_number" placeholder="Phone" required>
+<button>Save</button>
+</form>
+
+<a href="{% url 'index' %}">⬅ Orqaga</a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Homes | Premium</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: #fff;
+            min-height: 100vh;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            font-weight: 700;
+        }
+
+        .add-btn {
+            padding: 14px 22px;
+            background: linear-gradient(135deg, #00f260, #0575e6);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .add-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 242, 96, 0.4);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(12px);
+            border-radius: 22px;
+            padding: 22px;
+            transition: 0.35s;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+        }
+
+        .city {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .address {
+            opacity: 0.85;
+            font-size: 14px;
+            margin-bottom: 14px;
+        }
+
+        .info {
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+
+        .price {
+            font-size: 18px;
+            font-weight: 700;
+            margin: 14px 0;
+            color: #00f2fe;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 10px;
+            border-radius: 12px;
+            text-align: center;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .view {
+            background: rgba(0, 242, 254, 0.2);
+            color: #00f2fe;
+        }
+
+        .edit {
+            background: rgba(255, 193, 7, 0.2);
+            color: #ffc107;
+        }
+
+        .delete {
+            background: rgba(255, 76, 76, 0.25);
+            color: #ff4c4c;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>🏡 Premium Homes</h1>
+        <a href="{% url 'create_orders' %}" class="add-btn">+ Add New Home</a>
+    </div>
+
+    <div class="grid">
+        {% for h in house %}
+        <div class="card">
+            <div class="city">{{ h.city }}</div>
+            <div class="address">{{ h.address }}</div>
+
+            <div class="info">🛏 Rooms: {{ h.rooms }}</div>
+            <div class="info">📞 {{ h.phone_number }}</div>
+
+            <div class="price">$ {{ h.price }}</div>
+
+            <div class="actions">
+                <a href="{% url 'details' h.id %}" class="btn view">View</a>
+                <a href="{% url 'update' h.id %}" class="btn edit">Edit</a>
+                <a href="{% url 'delete' h.id %}" class="btn delete">Delete</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Update Home</title>
+<style>
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#eef2ff,#f8fafc);
+    font-family:"Segoe UI";
+}
+.card{
+    background:white;
+    padding:40px;
+    width:420px;
+    border-radius:20px;
+    box-shadow:0 25px 60px rgba(0,0,0,.2);
+}
+h2{text-align:center;margin-bottom:25px}
+input,button{
+    width:100%;
+    padding:14px;
+    margin-bottom:14px;
+    border-radius:12px;
+    border:1px solid #ddd;
+}
+button{
+    background:#facc15;
+    font-weight:800;
+    border:none;
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+<h2>✏ Uy tahrirlash</h2>
+
+<form method="post">
+{% csrf_token %}
+<input name="city" value="{{ uy.city }}">
+<input name="address" value="{{ uy.address }}">
+<input type="number" name="rooms" value="{{ uy.rooms }}">
+<input type="number" name="price" value="{{ uy.price }}">
+<input type="number" name="phone_number" value="{{ uy.phone_number }}">
+<button>Update</button>
+</form>
+
+</div>
+</body>
+</html>
